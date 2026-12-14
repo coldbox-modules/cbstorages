@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated github actions
 - AI Integration for code generation and refactoring
 
+### Fixed
+
+- `BOX-197` `CacheStorage.getStorage()` no longer stores an empty bucket on reads. Cookieless requests (health checks, bots) no longer fill the cache. The bucket is now created on the first write.
+
 ## [3.5.0] - 2025-09-18
 
 ### Added
