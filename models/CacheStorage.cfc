@@ -130,7 +130,9 @@ component
 	}
 
 	/**
-	 * Get the entire storage scope from cache. If it does not exist, then create the default bucket
+	 * Get the entire storage scope from cache. If it does not exist, a new default bucket is returned
+	 * but it is NOT stored in the cache. Reads must never create cache entries, otherwise cookieless
+	 * requests (health checks, bots) fill the cache. The bucket is persisted by `set()` or `createStorage()`.
 	 */
 	struct function getStorage(){
 		var cacheKey = getSessionKey();
@@ -139,7 +141,6 @@ component
 		// Verify, else create it
 		if ( isNull( local.storage ) ) {
 			storage = { "sessionid" : cacheKey, "timecreated" : now() };
-			cache.set( cacheKey, storage, variables.timeout, 0 );
 		}
 
 		return storage;
