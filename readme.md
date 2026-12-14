@@ -43,14 +43,14 @@ Apache License, Version 2.0.
 ## Important Links
 
 - Source: https://github.com/coldbox-modules/cbstorages
-- Issues: https://github.com/coldbox-modules/cbstorages#issues
+- Issues: https://github.com/coldbox-modules/cbstorages/issues
 - ForgeBox: https://forgebox.io/view/cbstorages
 - [Changelog](changelog.md)
 
 ## Requirements
 
 - BoxLang 1.0+ (Preferred)
-- Lucee 5+
+- Lucee 6+
 - ColdFusion 2023+
 
 ## Installation
@@ -200,6 +200,8 @@ identifierProvider = function(){
 	return cookie.myTrackingCookie;
 }
 ```
+
+> **Note:** Reads (`get()`, `exists()`, `getSize()`, `getKeys()`, `isEmpty()`, `getStorage()`) never create a cache entry. The bucket for an identifier is only stored in the cache on the first write (`set()`, `setMulti()`, `getOrSet()`) or when you call `createStorage()`/`clearAll()`. This keeps anonymous traffic such as health checks and bots from filling your cache.
 
 ## Storage Methods
 
