@@ -29,7 +29,6 @@
     "dependencies":{},
     "devDependencies":{
         "commandbox-boxlang":"*",
-        "commandbox-cfformat":"*",
         "commandbox-docbox":"*"
     },
     "installPaths":{},
@@ -46,9 +45,6 @@
         "build:module":"task run taskFile=build/Build.cfc :projectName=`package show slug` :version=`package show version`",
         "build:docs":"task run taskFile=build/Build.cfc target=docs :projectName=`package show slug` :version=`package show version`",
         "release":"recipe build/release.boxr",
-        "format":"cfformat run ModuleConfig.cfc,models/,test-harness/tests/**/*.cfc ./.cfformat.json --overwrite",
-        "format:watch":"cfformat watch ModuleConfig.cfc,models/,test-harness/tests/**/*.cfc ./.cfformat.json",
-        "format:check":"cfformat check ModuleConfig.cfc,models/,test-harness/tests/**/*.cfc ./.cfformat.json",
         "install:dependencies":"install && cd test-harness && install",
         "start:adobe":"server start serverConfigFile=server-adobe@2025.json",
         "start:boxlang":"server start serverConfigFile=server-boxlang@1.json",
