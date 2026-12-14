@@ -57,6 +57,35 @@ component extends="coldbox.system.testing.BaseTestCase" appMapping="/root" {
 				expect( storage.isEmpty() ).toBeTrue();
 			} );
 
+			it( "does not create a cache entry on reads (BOX-197)", function(){
+				storage.removeStorage();
+				expect( storage.storageExists() ).toBeFalse();
+
+				storage.get( "nothing" );
+				storage.exists( "nothing" );
+				storage.getSize();
+				storage.getKeys();
+				storage.isEmpty();
+				storage.getStorage();
+				storage.delete( "nothing" );
+
+				expect( storage.storageExists() ).toBeFalse();
+			} );
+
+			it( "creates the bucket on the first write", function(){
+				storage.removeStorage();
+				storage.set( "tester", 1 );
+				expect( storage.storageExists() ).toBeTrue();
+				expect( storage.get( "tester" ) ).toBe( 1 );
+			} );
+
+			it( "clearAll creates an empty bucket", function(){
+				storage.removeStorage();
+				storage.clearAll();
+				expect( storage.storageExists() ).toBeTrue();
+				expect( storage.isEmpty() ).toBeTrue();
+			} );
+
 			it( "can use the common methods", function(){
 				// Set, exists, get tests
 				storage.set( "tester", 1 );

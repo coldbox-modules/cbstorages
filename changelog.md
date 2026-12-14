@@ -13,6 +13,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- BoxLang prime updates
+- Updated github actions
+- AI Integration for code generation and refactoring
+
+### Changed
+
+- Temporarily removed the `commandbox-cfformat` dev dependency, the `format` scripts and the CI formatting jobs, because `commandbox-cfformat` fails to install on the BoxLang-native CommandBox and breaks every test job.
+
+### Fixed
+
+- `BOX-197` `CacheStorage.getStorage()` no longer stores an empty bucket on reads. Cookieless requests (health checks, bots) no longer fill the cache. The bucket is now created on the first write.
+
+## [3.5.0] - 2025-09-18
+
+### Added
+
 - Updated Github actions
 - BoxLang Prime Support
 
